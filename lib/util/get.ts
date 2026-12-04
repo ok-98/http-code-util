@@ -1,10 +1,10 @@
 import { codeToNameMapper, nameToCodeMapper } from '../codes/internal.ts';
-import {
-  HttpStatus,
+import { HttpStatus } from '../codes/index.ts';
+import type {
   HttpStatusCode,
   HttpStatusName,
   StatusCodeInfo,
-} from '../http-code-util.ts';
+} from '../types/types.ts';
 
 /**
  * 🍃 impacts tree-shaking of this module! only use when really needed!

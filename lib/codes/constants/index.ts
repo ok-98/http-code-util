@@ -1,14 +1,8 @@
-import * as StatusCodes from "./status-codes.ts";
-import * as ReasonPhrases from "./reason-phrases.ts";
-import * as StatusExplenation from "./explenations.ts";
+import * as StatusCodes from './status-codes.ts';
+import * as ReasonPhrases from './reason-phrases.ts';
+import * as StatusExplenation from './explenations.ts';
 
-export {
-    ReasonPhrases,
-}
-export {
-    StatusCodes,
-}
+export { ReasonPhrases };
+export { StatusCodes };
 
-export {
-    StatusExplenation,
-}
+export { StatusExplenation };

@@ -37,7 +37,7 @@
     "preview": "vite preview",
     "upi": "pnpm update --interactive",
     "lint": "eslint . --ext ts",
-    "lint:fix": "eslint --fix .",
+    "lint:fix": "eslint --fix . --ext ts",
     "test": "vitest",
     "treecheck": "pnpm build && agadoo dist/http-code-util.js",
     "cs": "pnpm changeset",
