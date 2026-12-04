@@ -6,8 +6,6 @@ export default defineConfig({
     dts({
       include: ['lib'],
       exclude: ['**/*.test.ts', 'lib/tsdoc.ts'],
-      rollupTypes: true,
-      rollupConfig: { bundledPackages: ['only-utils'] },
     }),
   ],
   build: {

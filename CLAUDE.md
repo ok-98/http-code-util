@@ -9,12 +9,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```sh
-pnpm build            # tsc type-check (tsconfig.build.json, noEmit) + vite lib build -> dist/ (incl. rolled-up .d.ts)
-pnpm lint             # eslint . --ext ts   (pnpm lint:fix to autofix)
+pnpm build            # tsc type-check (tsconfig.build.json, noEmit) + vite lib build -> dist/ (per-file .d.ts, not bundled)
+pnpm lint             # oxlint (pnpm lint:fix to autofix)
+pnpm format           # oxfmt write; pnpm format:check to verify
 pnpm test             # vitest (watch mode); `pnpm test --run` for one pass
 pnpm test -- <file|pattern>   # run a single test file
 pnpm treecheck        # build, then agadoo verifies dist/http-code-util.js is tree-shakeable
-pnpm table            # regenerate README code table from dist/ (run pnpm build first)
+pnpm table            # regenerate README code table from dist/, then oxfmt it (run pnpm build first)
 pnpm cs               # add a changeset; pnpm cs:version bumps; pnpm release = build + publish
 ```
 
@@ -45,7 +46,7 @@ Touch every layer: constants file → class file (`_CODES`, `_NAMES` at the same
 ## Conventions
 
 - Imports inside `lib/` use either `.js` or `.ts` extensions (`allowImportingTsExtensions`, NodeNext resolution); follow the surrounding file.
-- Runtime/type helpers (`Prettify`, `and`/`or`/`not`) come from `only-utils`; it is bundled into the d.ts rollup (see `vite.config.ts`).
-- Prettier enforced via eslint (`prettier/prettier`, `endOfLine: auto` for Windows CRLF checkouts), 2-space indent, unused vars allowed with `_` prefix. `//#region` markers are allowed.
-- `only-utils` `not(f)` returns a negated *function*, not a curried helper; don't use it to build partially-applied predicates.
+- No runtime dependencies; keep it that way.
+- Lint: oxlint (`.oxlintrc.json`). Format: oxfmt (`.oxfmtrc.json`, single quotes, width 80). `.gitattributes` forces LF on all platforms.
+- TypeScript 7 is the compiler (`tsc`, Go-based, no JS API). `@typescript/typescript6` is a devDependency only because vite-plugin-dts needs the JS compiler API; don't remove it. Type bundling (`bundleTypes`) is off: API Extractor fails on this codebase (`Unable to follow symbol for "Record"`).
 - Releases via changesets (`.changeset/`, base branch `main`).

@@ -1,4 +1,3 @@
-import { or, SimpleFunction } from 'only-utils';
 import {
   HTTP_100_CODE,
   HTTP_200_CODE,
@@ -71,10 +70,8 @@ export const isOk = /* #__PURE__ */ (code: HttpCode) => code === HTTP_200_CODE;
  * @param code The HTTP code to check.
  * @returns `true` if the code represents an error, `false` otherwise.
  */
-export const isError = /* #__PURE__ */ or(
-  isClientError,
-  isServerError,
-) as SimpleFunction<HttpCode, boolean>;
+export const isError = /* #__PURE__ */ (code: HttpCode) =>
+  isClientError(code) || isServerError(code);
 
 /**
  * Checks if the given HTTP code has content.
@@ -94,10 +91,8 @@ export const hasContent = /* #__PURE__ */ (code: HttpCode) =>
  * @param code The HTTP code to check.
  * @returns `true` if the code is informational or success, `false` otherwise.
  */
-export const isInformationalOrSuccess = /* #__PURE__ */ or(
-  isInformational,
-  isSuccess,
-) as SimpleFunction<HttpCode, boolean>;
+export const isInformationalOrSuccess = /* #__PURE__ */ (code: HttpCode) =>
+  isInformational(code) || isSuccess(code);
 
 /**
  * Checks if the given HTTP code is valid.
